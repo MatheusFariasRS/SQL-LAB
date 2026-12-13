@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pg_lab
+    environment:
+      POSTGRES_USER: dev_lab
+      POSTGRES_PASSWORD: lab_dev
+      POSTGRES_DB: pg_lab
+    ports:
+    - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
